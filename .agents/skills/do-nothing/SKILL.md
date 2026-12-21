@@ -4,6 +4,7 @@ description: "Skill de prueba para comprobart que la skill está instalada y se 
 disable-model-invocation: true
 user-invocable: true
 metadata:
+  opencode/autoinvoke: false
   author: David <diazdavid.info@gmail.com> (https://diazdavid.es)
   version: "1.0"
   license: MIT
