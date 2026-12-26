@@ -1,6 +1,6 @@
 ---
 name: create-feature
-description: Planifica, implementa y prueba una funcionalidad o mejora. Por defecto solicita aprobación del plan y admite un modo desatendido bajo petición.
+description: Crea y revisa un plan de desarrollo en Markdown. Delega su ejecución en implement-plan tras la aprobación o directamente en modo desatendido.
 disable-model-invocation: true
 user-invocable: true
 metadata:
@@ -10,7 +10,7 @@ metadata:
   license: MIT
 ---
 
-# Crear una funcionalidad
+# Planificar una funcionalidad
 
 Parte de la idea que el usuario describa en el chat. Revisa las instrucciones del proyecto, el código afectado y las pruebas de una funcionalidad parecida, si la hay.
 
@@ -56,32 +56,16 @@ Incluye siempre un diagrama o varios en bloques `mermaid`. Introduce el esquema 
 
 Cuando haya cambios, distingue los elementos añadidos en verde, los eliminados en rojo solo en **Antes** y los modificados en amarillo. Incluye una leyenda breve.
 
-## Actualizar el estado del plan
-
-Actualiza `status` en el mismo archivo en cuanto ocurra cada transición, sin esperar a que el usuario lo solicite.
-
-- `draft` al guardar la primera versión en ambos modos. Si solo se pide planificar, deja el plan en este estado salvo aprobación expresa.
-- `approved` cuando el usuario apruebe la versión vigente. En modo desatendido pasa directamente de `draft` a `in-progress`.
-- `in-progress` justo antes de iniciar la implementación. Mantén este estado si hay bloqueos, pruebas fallidas o verificaciones pendientes.
-- `completed` solo cuando todas las casillas estén marcadas, las pruebas acordadas hayan pasado y se hayan verificado los criterios de aceptación.
-
-Si una revisión requiere una nueva aprobación del alcance, vuelve a `draft` hasta recibirla. Si reabres una acción de un plan completado dentro del alcance acordado, cambia a `in-progress` al desmarcarla.
-
 ## Guardar y revisar
+
+Escribe un plan que pueda ejecutarse en otra conversación sin consultar el chat. Incluye las decisiones que condicionan la implementación, las rutas relativas a la raíz del proyecto y las comprobaciones necesarias. Deja las dudas pendientes por escrito hasta resolverlas.
 
 En ambos modos, guarda siempre la primera versión del plan en `.agents/plans/YYYY-MM-DD-<nombre-breve>.md` desde la raíz del proyecto. Usa la fecha de creación y un nombre descriptivo en minúsculas separado por guiones. Crea el directorio si hace falta. Si el nombre corresponde a otro plan, añade un sufijo.
 
-Enlaza el archivo en el chat y resume la propuesta. Si el usuario pidió solo planificar, termina aquí. En los demás casos, sigue el modo elegido.
+Guarda el primer borrador con `status: draft`. Enlázalo en el chat y resume la propuesta. Incorpora cada ajuste al mismo archivo, incluidos los diagramas y criterios afectados. Conserva las ediciones del usuario y vuelve a enlazar el plan actualizado. Si una revisión requiere una nueva aprobación del alcance, vuelve a `draft`.
 
-- **Con revisión**. Pide al usuario que revise el plan. Espera la aprobación de la versión vigente antes de implementar.
-- **Desatendido**. En cuanto guardes el plan, continúa con la implementación y las pruebas sin solicitar aprobación ni esperar otra respuesta.
+- **Solo planificación**. Si el usuario pidió únicamente el plan, termina después de guardarlo. Registra `approved` si lo aprueba expresamente, sin iniciar la ejecución.
+- **Con revisión**. Espera la aprobación de la versión vigente y guarda `status: approved` en el archivo. Si el usuario quiere ejecutar más tarde, termina indicando la ruta que podrá pasar a `implement-plan`. En caso contrario, pasa esa ruta a [implement-plan](../implement-plan/SKILL.md) sin pedir otra confirmación.
+- **Desatendido**. En cuanto guardes el plan en `draft`, pasa su ruta y la indicación `--desatendido` a [implement-plan](../implement-plan/SKILL.md) en la misma sesión, sin pedir aprobación ni esperar otra respuesta.
 
-En ambos modos, incorpora cada ajuste al mismo archivo, incluidos los diagramas y criterios afectados. Conserva las ediciones del usuario y vuelve a enlazar el plan actualizado.
-
-## Implementar y comprobar
-
-Implementa lo acordado. Si descubres que hace falta ampliar el alcance, consulta esa decisión con el usuario y actualiza el plan antes de aplicar el cambio. En modo desatendido, reanuda el trabajo tras resolver la duda sin pedir aprobación del plan.
-
-En cuanto completes cada acción, cambia su casilla de `- [ ]` a `- [x]` en el archivo antes de pasar a la siguiente. Mantén abiertas las acciones pendientes o bloqueadas. Si una revisión invalida una acción completada, vuelve a abrir su casilla. Conserva el progreso del resto.
-
-Añade o adapta las pruebas pertinentes y ejecútalas. Marca cada comprobación solo cuando pase. Al terminar, contrasta el resultado con los criterios de aceptación, enlaza el plan actualizado y resume los fallos o verificaciones pendientes.
+Para ejecutar el plan, lee y sigue las instrucciones de la skill enlazada aunque esté oculta del listado automático. Deja en sus manos la implementación, las pruebas, las casillas y los estados `in-progress` y `completed`.
