@@ -64,8 +64,12 @@ En ambos modos, guarda siempre la primera versión del plan en `.agents/plans/YY
 
 Guarda el primer borrador con `status: draft`. Enlázalo en el chat y resume la propuesta. Incorpora cada ajuste al mismo archivo, incluidos los diagramas y criterios afectados. Conserva las ediciones del usuario y vuelve a enlazar el plan actualizado. Si una revisión requiere una nueva aprobación del alcance, vuelve a `draft`.
 
-- **Solo planificación**. Si el usuario pidió únicamente el plan, termina después de guardarlo. Registra `approved` si lo aprueba expresamente, sin iniciar la ejecución.
-- **Con revisión**. Espera la aprobación de la versión vigente y guarda `status: approved` en el archivo. Si el usuario quiere ejecutar más tarde, termina indicando la ruta que podrá pasar a `implement-plan`. En caso contrario, pasa esa ruta a [implement-plan](../implement-plan/SKILL.md) sin pedir otra confirmación.
+- **Solo planificación**. Guarda el plan y ofrece hacer commit del archivo sin iniciar la ejecución. Registra `approved` solo si el usuario aprueba el plan expresamente.
+- **Con revisión**. Al pedir la aprobación, ofrece también hacer un commit separado del plan. Guarda `status: approved` al recibir la aprobación y respeta la decisión sobre el commit antes de continuar. Si el usuario quiere ejecutar más tarde, indica la ruta que podrá pasar a `implement-plan`. En caso contrario, pasa esa ruta a [implement-plan](../implement-plan/SKILL.md) sin pedir otra confirmación.
 - **Desatendido**. En cuanto guardes el plan en `draft`, pasa su ruta y la indicación `--desatendido` a [implement-plan](../implement-plan/SKILL.md) en la misma sesión, sin pedir aprobación ni esperar otra respuesta.
 
 Para ejecutar el plan, lee y sigue las instrucciones de la skill enlazada aunque esté oculta del listado automático. Deja en sus manos la implementación, las pruebas, las casillas y los estados `in-progress` y `completed`.
+
+## Commit del plan
+
+Pregunta «¿Quieres que haga un commit local solo del archivo del plan?». Si el usuario acepta, usa [git-all-commit](../git-all-commit/SKILL.md) con la ruta del plan como único alcance. Aprobar el plan por sí solo no autoriza el commit. Si el usuario ya decidió, respeta su respuesta sin volver a preguntar. En modo desatendido deja que `implement-plan` ofrezca el commit al final.

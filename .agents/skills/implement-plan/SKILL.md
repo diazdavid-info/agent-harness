@@ -37,4 +37,8 @@ Si el plan ya está completado, informa de ello y termina. En los demás casos, 
 
 Si el trabajo queda a medias, anota junto a la acción pendiente qué se hizo, qué falta y cualquier bloqueo o comprobación fallida. Actualiza o retira esa nota al resolverla. Si solo falta la verificación final, deja constancia junto al criterio correspondiente.
 
-Enlaza el plan y resume los cambios, las comprobaciones, el estado y lo que quede pendiente. Haz commit o push solo si el usuario lo pide expresamente.
+## Entrega y commit
+
+Enlaza el plan y resume los cambios, las comprobaciones, el estado y lo que quede pendiente. Si hay cambios de esta ejecución, pregunta «¿Quieres que haga commit de la implementación, las pruebas y el plan actualizado?». Si el usuario ya decidió sobre estos cambios, respeta su respuesta sin volver a preguntar.
+
+Si acepta, usa [git-all-commit](../git-all-commit/SKILL.md) con el alcance indicado en la pregunta. Excluye los cambios ajenos al desarrollo. La autorización para guardar un commit previo del plan no se extiende a la implementación. Haz push solo si el usuario lo pide expresamente.
